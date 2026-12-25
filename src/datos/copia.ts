@@ -1,6 +1,6 @@
 import { IMPORTE_MAX } from '../dominio/dinero';
 import type { Categoria, Icono, Suscripcion } from '../dominio/tipos';
-import { CATEGORIAS, servicio } from './catalogo';
+import { CATEGORIAS } from './catalogo';
 import { esSimbolo } from './simbolos';
 
 export const crearCopia = (subs: readonly Suscripcion[], ahora = new Date()) =>
@@ -20,7 +20,8 @@ export function sanear(x: unknown): Suscripcion | null {
   if (o.periodo !== 'mensual' && o.periodo !== 'anual') return null;
   if (o.periodo === 'anual' && !entero(o.mes, 1, 12)) return null;
   const ic = typeof o.icono === 'string' ? o.icono : '';
-  const iconoValido = (ic.startsWith('marca:') && servicio(ic.slice(6))) || (ic.startsWith('simbolo:') && esSimbolo(ic.slice(8)));
+  // Una marca que esta versión aún no conoce se conserva: se verá su inicial hasta que la app se actualice.
+  const iconoValido = /^marca:[a-z0-9]{1,40}$/.test(ic) || (ic.startsWith('simbolo:') && esSimbolo(ic.slice(8)));
   return {
     id: typeof o.id === 'string' && o.id && o.id.length <= 80 ? o.id : crypto.randomUUID(),
     nombre,

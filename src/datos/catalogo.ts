@@ -49,6 +49,10 @@ export const CATALOGO: readonly Servicio[] = [
   s('strava', 'Strava', '#FC4C02', '#FC4C02', 0.6, 'otros'),
   s('x', 'X Premium', '#57534E', '#000000', 0.56, 'otros', 'x', 'twitter', 'twitter premium'),
   s('revolut', 'Revolut', '#3B5BDB', '#191C1F', 0.58, 'otros', 'revolut premium', 'revolut metal', 'revolut ultra', 'revolut plus'),
+  s('digi', 'Digi', '#002BFF', '#002BFF', 0.57, 'otros', 'digi movil', 'digi mobil', 'digimobil'),
+  s('repsol', 'Repsol', '#FF8A00', '#FFFFFF', 0.82, 'otros', 'repsol klin', 'waylet', 'klin'),
+  s('costco', 'Costco', '#E31837', '#FFFFFF', 0.7, 'otros'),
+  s('imou', 'Imou', '#E89313', '#FFFFFF', 0.86, 'otros', 'imou seguridad', 'imou life'),
   s('linkedin', 'LinkedIn Premium', '#0A66C2', '#0A66C2', 1.02, 'trabajo', 'linkedin'),
 ];
 

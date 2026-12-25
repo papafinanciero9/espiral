@@ -117,6 +117,11 @@ describe('persistencia y copias', () => {
     expect(await leerTodo()).toMatchObject({ suscripciones: [], ajustes: { tema: 'oscuro' } });
   });
   it('la copia de seguridad va y vuelve intacta', () => expect(leerCopia(crearCopia(demo))).toEqual(demo));
+  it('conserva las marcas que esta versión aún no conoce', () => {
+    const copia = (icono: string) => JSON.stringify({ app: 'espiral', version: 1, suscripciones: [{ ...demo[0], icono }] });
+    expect(leerCopia(copia('marca:futura'))[0]!.icono).toBe('marca:futura');
+    expect(leerCopia(copia('marca:../x'))[0]!.icono).toBe('inicial');
+  });
   it('rechaza copias ajenas, dañadas o futuras', () => {
     const mala = (x: unknown) => () => leerCopia(typeof x === 'string' ? x : JSON.stringify(x));
     for (const x of ['{', 'null', '[]', { app: 'otra' }, { app: 'espiral', version: 2, suscripciones: [] }, { app: 'espiral', version: 1, suscripciones: [{ ...demo[0], centimos: 1.5 }] }, { app: 'espiral', version: 1, suscripciones: [{ ...demo[0], dia: 32 }] }])

@@ -3,8 +3,8 @@ import { servicioDeIcono } from '../datos/catalogo';
 import { SIMBOLOS } from '../datos/simbolos';
 import type { Icono } from '../dominio/tipos';
 
-const archivos = import.meta.glob<string>('../assets/logos/*.svg', { eager: true, query: '?url', import: 'default' });
-const url = (id: string) => archivos[`../assets/logos/${id}.svg`];
+const archivos = import.meta.glob<string>('../assets/logos/*.{svg,png}', { eager: true, query: '?url', import: 'default' });
+const url = (id: string) => archivos[`../assets/logos/${id}.svg`] ?? archivos[`../assets/logos/${id}.png`];
 
 interface Props {
   icono: Icono;
