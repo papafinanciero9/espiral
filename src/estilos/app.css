@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* ── Fichas de diseño ───────────────────────────────────────────────
+   El modo se declara con data-modo en <html> o en cualquier contenedor
+   (los widgets lo usan para previsualizar su propia apariencia). */
+:root,
+[data-modo='claro'] {
+  --fondo: #efece7;
+  --papel: #fffefb;
+  --papel-2: #f7f4ef;
+  --hoja-atras: #f3efe8;
+  --tinta: #1e1b18;
+  --tinta-2: #69635b;
+  --linea: rgb(60 45 25 / 0.11);
+  --relleno: rgb(70 52 28 / 0.07);
+  --relleno-2: rgb(70 52 28 / 0.13);
+  --acento: #cf3a24;
+  --acento-tinta: #bb321e;
+  --barra: rgb(255 254 251 / 0.86);
+  --velo: rgb(40 32 22 / 0.34);
+  --pastilla: #fffefb;
+  --dato: #b9b0a3;
+  --sombra-hoja: 0 1px 1px rgb(80 58 30 / 0.06), 0 3px 5px -1px rgb(80 58 30 / 0.07), 0 14px 22px -8px rgb(80 58 30 / 0.13), 0 36px 48px -22px rgb(80 58 30 / 0.2);
+  --sombra-flota: 0 1px 2px rgb(60 42 20 / 0.08), 0 10px 28px -6px rgb(60 42 20 / 0.22);
+  --borde-hoja: rgb(90 66 34 / 0.09);
+  --espiral: url('../assets/espiral-clara.svg');
+  --agujeros: url('../assets/agujeros-claros.svg');
+  --grano: 0.055;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #6a4ce2; --c7: #a49c90;
+  color-scheme: light;
+}
+/* El modo oscuro es una mesa de noche: cartulina grafito cálida, espiral pavonada y menos sombra, más borde. */
+[data-modo='oscuro'] {
+  --fondo: #11100f;
+  --papel: #211f1c;
+  --papel-2: #1b1917;
+  --hoja-atras: #1a1816;
+  --tinta: #f4f0ea;
+  --tinta-2: #a59e94;
+  --linea: rgb(255 240 220 / 0.09);
+  --relleno: rgb(255 240 220 / 0.07);
+  --relleno-2: rgb(255 240 220 / 0.14);
+  --acento: #d24029;
+  --acento-tinta: #ff8a74;
+  --barra: rgb(40 37 34 / 0.88);
+  --velo: rgb(0 0 0 / 0.6);
+  --pastilla: #47423c;
+  --dato: #6f685f;
+  --sombra-hoja: 0 1px 0 rgb(255 240 220 / 0.05) inset, 0 2px 4px rgb(0 0 0 / 0.35), 0 26px 44px -18px rgb(0 0 0 / 0.75);
+  --sombra-flota: 0 0 0 1px rgb(255 240 220 / 0.07), 0 12px 30px -6px rgb(0 0 0 / 0.7);
+  --borde-hoja: rgb(255 240 220 / 0.07);
+  --espiral: url('../assets/espiral-oscura.svg');
+  --agujeros: url('../assets/agujeros-oscuros.svg');
+  --grano: 0.07;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #9887ef; --c7: #8b847a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --color-fondo: var(--fondo);
+  --color-papel: var(--papel);
+  --color-papel-2: var(--papel-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-linea: var(--linea);
+  --color-relleno: var(--relleno);
+  --color-relleno-2: var(--relleno-2);
+  --color-acento: var(--acento);
+  --color-acento-tinta: var(--acento-tinta);
+  --shadow-flota: var(--sombra-flota);
+}
+
+@layer base {
+  html {
+    background: var(--fondo);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+  body {
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; }
+  input { font-size: 1rem; }
+  :focus-visible { outline: 2.5px solid var(--acento); outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline: none; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@utility cifras { font-variant-numeric: tabular-nums; }
+@utility pulsa {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1), background-color 0.18s, opacity 0.18s;
+  &:active:not(:disabled) { transform: scale(0.95); }
+}
+
+/* ── Calendario de espiral ───────────────────────────────────────── */
+.calendario { position: relative; padding-top: 14px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hojas { position: relative; height: var(--alto); }
+.hoja {
+  position: absolute; inset: 0;
+  background: var(--papel);
+  border-radius: 22px;
+  transform-origin: 50% 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hoja::before { /* grano del papel */
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--grano); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .32 0 0 0 1.6 -.35'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.hoja::after { /* canto de la hoja y luz cenital junto a la encuadernación */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--borde-hoja);
+  background: linear-gradient(to bottom, rgb(60 42 18 / 0.06), transparent 52px);
+}
+.pila { position: absolute; border-radius: 22px; background: var(--hoja-atras); box-shadow: inset 0 0 0 1px var(--borde-hoja); }
+.pila-2 { inset: 12px 9px -9px; opacity: 0.8; box-shadow: inset 0 0 0 1px var(--borde-hoja), var(--sombra-hoja); }
+.pila-1 { inset: 8px 4px -4.5px; box-shadow: inset 0 0 0 1px var(--borde-hoja), 0 2px 4px -1px rgb(60 42 18 / 0.14); }
+.agujeros, .espiral { position: absolute; left: 18px; right: 18px; height: 38px; background-size: 28px 38px; background-repeat: round no-repeat; pointer-events: none; }
+.agujeros { top: -14px; background-image: var(--agujeros); }
+.espiral { top: 0; z-index: 3; background-image: var(--espiral); }
+.penumbra { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(to bottom, rgb(30 20 8 / 0.5), rgb(30 20 8 / 0.12)); z-index: 2; }
+
+.dia { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0; min-height: 0; padding-top: 5px; border-radius: 12px; transition: background-color 0.15s, transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.semana { position: absolute; top: -1px; left: 6px; width: calc(700% - 12px); border-top: 1px solid var(--linea); pointer-events: none; }
+.dia:active { transform: scale(0.94); background: var(--relleno); }
+@media (hover: hover) { .dia:hover { background: var(--relleno); } }
+.dia .numero { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 99px; font-size: 0.9375rem; font-weight: 500; line-height: 1; }
+.dia.justo { padding-top: 2px; }
+.dia.justo .numero { width: 24px; height: 24px; font-size: 0.875rem; }
+.dia.hoy .numero { background: var(--acento); color: #fff; font-weight: 700; box-shadow: 0 2px 6px -1px color-mix(in srgb, var(--acento) 55%, transparent); }
+.dia.pasado .numero { color: var(--tinta-2); font-weight: 400; }
+.dia.pasado .iconos { opacity: 0.5; filter: saturate(0.7); }
+.dia.festivo:not(.hoy) .numero { color: var(--acento-tinta); }
+.dia.festivo.pasado:not(.hoy) .numero { opacity: 0.8; }
+
+.panel { background: var(--papel-2); }
+.zona-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.carril { scrollbar-width: none; }
+.carril::-webkit-scrollbar { display: none; }
+
+/* Cambio de tema: fundido completo de la pantalla cuando el navegador lo permite. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.38s; animation-timing-function: ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

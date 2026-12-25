@@ -1,0 +1,49 @@
+/* 1em = 10 px a tamaño real; el marco escala con su contenedor. */
+.w-marco { container-type: inline-size; width: 100%; color: var(--tinta); position: relative; }
+.w-pequeno, .w-mediano { aspect-ratio: 364 / 170; }
+.w-pequeno { aspect-ratio: 1; }
+.w-grande { aspect-ratio: 364 / 382; }
+.w-hoja {
+  position: absolute; inset: 0; font-size: calc(100cqw / 36.4); line-height: 1.25;
+  background: var(--papel); border-radius: 2.4em; box-shadow: inset 0 0 0 1px var(--borde-hoja), var(--sombra-flota);
+}
+.w-pequeno .w-hoja { font-size: calc(100cqw / 17); }
+.w-cuerpo { position: absolute; inset: 0; padding: 1.7em; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+.w-mediano .w-cuerpo { flex-direction: row; gap: 1.8em; }
+[data-diseno='papel'] .w-cuerpo { padding-top: 2.7em; }
+.w-grande .w-cuerpo { padding-bottom: 1.2em; }
+
+.w-espiral { position: absolute; z-index: 1; inset: -0.85em 1.7em auto; height: 2.7em; background: var(--espiral) 0 0 / 2em 2.7em round no-repeat; background-repeat: round no-repeat; }
+.w-espiral::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--agujeros) 0 0 / 2em 2.7em; background-repeat: round no-repeat; }
+
+.w-marco[data-diseno='rojo'] { --papel: #c63721; --tinta: #fff; --tinta-2: rgb(255 255 255 / 0.86); --linea: rgb(255 255 255 / 0.2); --borde-hoja: rgb(255 255 255 / 0.08); --acento: #fff; --w-hoy: #b52f1b; }
+.w-marco[data-diseno='rojo'][data-modo='oscuro'] { --papel: #9d2a19; --w-hoy: #8f2515; }
+
+.w-titulo, .w-mes { font-size: 1.3em; font-weight: 500; color: var(--tinta-2); }
+.w-mes { font-size: 1.5em; font-weight: 700; color: var(--tinta); letter-spacing: -0.02em; }
+.w-importe { font-weight: 700; letter-spacing: -0.045em; line-height: 1.12; white-space: nowrap; margin-left: -0.03em; }
+.w-importe span { font-size: 0.6em; font-weight: 600; letter-spacing: -0.02em; color: var(--tinta-2); }
+.w-lado { width: 13.2em; flex: none; display: flex; flex-direction: column; justify-content: space-between; }
+.w-pie { font-size: 1.25em; color: var(--tinta-2); }
+.w-pie b { color: var(--tinta); }
+.w-prox { display: flex; align-items: center; gap: 0.8em; }
+.w-lista { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--linea); padding-left: 1.6em; }
+.w-lista li { display: flex; align-items: center; gap: 0.9em; }
+.w-grande .w-lista { flex: none; border-left: 0; border-top: 1px solid var(--linea); padding: 0.9em 0 0; gap: 0.75em; }
+.w-nombre { flex: 1; min-width: 0; }
+.w-nombre b { display: block; font-size: 1.35em; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-nombre small { display: block; font-size: 1.2em; color: var(--tinta-2); line-height: 1.25; white-space: nowrap; }
+.w-precio { font-size: 1.3em; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w-vacio { flex: 1; align-self: center; font-size: 1.25em; color: var(--tinta-2); }
+.w-cab { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.w-mini { flex: 1; min-height: 0; margin: 0.6em -0.4em 0.9em; display: grid; grid-template-columns: repeat(7, 1fr); align-items: center; text-align: center; }
+.w-mini i { font-style: normal; font-size: 1em; font-weight: 600; color: var(--tinta-2); }
+.w-mini span { display: flex; flex-direction: column; align-items: center; }
+.w-mini em { font-style: normal; font-size: 1.2em; font-weight: 500; width: 1.55em; height: 1.55em; line-height: 1.55em; border-radius: 99px; }
+.w-mini u { height: 0.45em; margin-top: 0.05em; display: flex; gap: 0.2em; text-decoration: none; }
+.w-mini s { width: 0.45em; height: 0.45em; border-radius: 99px; box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.25); }
+.w-mini .es-pasado { opacity: 0.5; }
+.w-mini .es-hoy em { background: var(--acento); color: var(--w-hoy, #fff); font-weight: 700; }
+.w-marco[data-diseno='rojo'] .w-mini s { background: #fff !important; }
+.w-anima .w-hoja { transition: background-color 0.35s, color 0.35s; }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Widget de Espiral</title>
+    <meta name="description" content="Tus suscripciones en un calendario: qué se cobra, cuándo y cuánto te queda por pagar este mes." />
+    <meta name="theme-color" content="#efece7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Espiral" />
+    <meta name="format-detection" content="telephone=no, date=no" />
+    <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('espiral-tema'); } catch (e) {}
+        var o = t === 'oscuro' || (t !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.modo = o ? 'oscuro' : 'claro';
+        if (o) document.querySelector('meta[name=theme-color]').content = '#11100f';
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/widget-CP3Bdy9H.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/app-5K-RU4ES.js">
+    <link rel="stylesheet" crossorigin href="./assets/app-Cj7hpLIx.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div id="raiz"></div>
+    <noscript>Espiral necesita JavaScript para mostrar tu calendario.</noscript>
+  </body>
+</html>
