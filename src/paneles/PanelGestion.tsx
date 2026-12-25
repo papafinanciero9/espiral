@@ -26,7 +26,7 @@ export function PanelGestion(p: PropsPanel) {
   const cuando = (s: Suscripcion) =>
     s.pausada ? 'No cuenta en los totales' : s.periodo === 'anual' ? `Cada ${s.dia} de ${MESES[s.mes! - 1]}` : `Cada día ${s.dia} · ${diaMesCorto(proximoDe(s, hoy))}`;
   return (
-    <PanelInferior {...p} titulo="Suscripciones" pie={<Boton className="w-full" onClick={() => abrir({ tipo: 'catalogo' })}><Plus size={19} strokeWidth={2.5} /> Añadir suscripción</Boton>}>
+    <PanelInferior {...p} titulo="Tus suscripciones" pie={<Boton className="w-full" onClick={() => abrir({ tipo: 'catalogo' })}><Plus size={19} strokeWidth={2.5} /> Añadir suscripción</Boton>}>
       {subs.length === 0 && <p className="py-12 text-center text-tinta-2">Aún no has añadido ninguna suscripción.</p>}
       {grupos.map((g) => (
         <section key={g.titulo} className="mb-4">

@@ -25,8 +25,8 @@ export default defineConfig(({ mode }) => {
         includeAssets: ['icono.svg', 'apple-touch-icon.png'],
         workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], cleanupOutdatedCaches: true, ignoreURLParametersMatching: [/^accion$/, /^tamano$/] },
         manifest: {
-          name: 'Espiral · Calendario de suscripciones',
-          short_name: 'Espiral',
+          name: 'Suscripciones · Calendario de pagos',
+          short_name: 'Suscripciones',
           description: 'Qué se cobra, cuándo y cuánto te queda por pagar este mes.',
           lang: 'es-ES',
           id: './',

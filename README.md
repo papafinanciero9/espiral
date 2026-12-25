@@ -1,4 +1,6 @@
-# Espiral
+# Suscripciones
+
+> «Espiral» fue su nombre inicial. Se conserva en la base de datos y en las copias de seguridad para no perder los datos ya guardados.
 
 Calendario de suscripciones: qué se cobra, cuándo y cuánto queda por pagar este mes. PWA sin registro, sin banco y sin servidor; los datos se quedan en el dispositivo.
 

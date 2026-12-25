@@ -41,12 +41,12 @@ export function leerCopia(texto: string): Suscripcion[] {
   try {
     datos = JSON.parse(texto);
   } catch {
-    throw new ErrorCopia('El archivo no es una copia de Espiral: no se puede leer su contenido.');
+    throw new ErrorCopia('El archivo no es una copia de Suscripciones: no se puede leer su contenido.');
   }
   const o = datos as Record<string, unknown> | null;
   if (typeof o !== 'object' || o === null || o.app !== 'espiral' || !Array.isArray(o.suscripciones))
-    throw new ErrorCopia('Este archivo no es una copia de seguridad de Espiral.');
-  if (o.version !== 1) throw new ErrorCopia('La copia se hizo con una versión más reciente de Espiral.');
+    throw new ErrorCopia('Este archivo no es una copia de seguridad de Suscripciones.');
+  if (o.version !== 1) throw new ErrorCopia('La copia se hizo con una versión más reciente de la app.');
   const subs = o.suscripciones.map(sanear);
   const malas = subs.filter((s) => s === null).length;
   if (malas > 0)

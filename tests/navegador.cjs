@@ -48,7 +48,7 @@ await Promise.all([
  await p.getByText('Deshacer').click();await w(p);ok('deshacer borrado',await hero(p)==='15,00 €');
  // exportar / vaciar / importar
  await p.getByLabel('Ajustes').click();await w(p);const [d]=await Promise.all([p.waitForEvent('download'),p.getByText('Exportar',{exact:true}).click()]);const f='copia.json';await d.saveAs(f);
- ok('exporta',JSON.parse(fs.readFileSync(f)).suscripciones.length===2&&d.suggestedFilename()==='espiral-2026-12-25.json');
+ ok('exporta',JSON.parse(fs.readFileSync(f)).suscripciones.length===2&&d.suggestedFilename()==='suscripciones-2026-12-25.json');
  fs.writeFileSync('mala.json','{"a":1}');await p.locator('input[type=file]').setInputFiles('mala.json');await w(p,300);ok('rechaza copia ajena',(await tx(p)).includes('no es una copia de seguridad'));
  await p.getByRole('button',{name:/^Empezar desde cero/}).click();await w(p,300);await p.getByText('Borrar todo').click();await w(p);ok('vaciado',await hero(p)==='0,00 €');
  await p.getByLabel('Ajustes').click();await w(p);await p.locator('input[type=file]').setInputFiles(f);await w(p);ok('importa',await hero(p)==='15,00 €',await hero(p));
@@ -56,7 +56,7 @@ await Promise.all([
  const q=await p.context().newPage();await q.addInitScript(FECHA,T);await q.goto(U+'widget.html?tamano=grande');await w(q);ok('widget con datos reales',(await tx(q)).replace(/\s/g,'').includes('15,00€'),await tx(q));
  await p.bringToFront();await p.locator('li').getByText('Netflix').click();await w(p);await p.getByRole('button',{name:'Pausar'}).click();await w(p);
  ok('widget se actualiza solo',(await tx(q)).replace(/\s/g,'').includes('0,00€')&&!(await tx(q)).includes('15,00'),await tx(q));
- await q.getByLabel('Abrir Espiral').click();await w(q);ok('widget abre la app',(await tx(q)).includes('Queda este mes')&&!q.url().includes('widget'));
+ await q.getByLabel('Abrir Suscripciones').click();await w(q);ok('widget abre la app',(await tx(q)).includes('Queda este mes')&&!q.url().includes('widget'));
 })(),
 (async()=>{ // gestos, atrás, tema, teclado
  const p=await nuevo();await p.getByText('Probar con datos').click();await w(p,900);

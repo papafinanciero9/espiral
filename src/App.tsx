@@ -22,13 +22,13 @@ const VISTAS: { id: Vista; nombre: string; icono: ReactNode }[] = [
 
 function Marca() {
   return (
-    <button type="button" className="pulsa flex min-h-11 items-center gap-2.5 rounded-xl" aria-label="Espiral. Ir al mes actual" onClick={() => { const h = datos.leer().hoy; irAMes(indiceMes(h.a, h.m)); irAVista('calendario'); }}>
+    <button type="button" className="pulsa flex min-h-11 items-center gap-2.5 rounded-xl" aria-label="Suscripciones. Ir al mes actual" onClick={() => { const h = datos.leer().hoy; irAMes(indiceMes(h.a, h.m)); irAVista('calendario'); }}>
       <svg width="27" height="28" viewBox="0 0 27 28" aria-hidden>
         <rect x="1" y="5" width="25" height="22" rx="6.5" fill="var(--acento)" />
         <g stroke="var(--tinta)" strokeWidth="2.4" strokeLinecap="round"><path d="M7.5 2v7M13.5 2v7M19.5 2v7" /></g>
         <g fill="#fff"><g opacity=".5"><circle cx="7.5" cy="15" r="1.5" /><circle cx="13.5" cy="15" r="1.5" /><circle cx="19.5" cy="15" r="1.5" /><circle cx="7.5" cy="21" r="1.5" /><circle cx="19.5" cy="21" r="1.5" /></g><circle cx="13.5" cy="21" r="2.7" /></g>
       </svg>
-      <span className="text-lg font-bold tracking-[-0.03em]">Espiral</span>
+      <span className="text-[1.0625rem] font-bold tracking-[-0.035em] min-[350px]:text-lg">Suscripciones</span>
     </button>
   );
 }

@@ -90,7 +90,7 @@ export function Widgets() {
           </a>
         )}
         <p className="mt-3 text-sm text-tinta-2">
-          {!__UNICO__ && 'Se abre en su propia ventana y se actualiza solo. '}Para tenerlo en la pantalla de inicio del móvil hace falta la versión nativa de Espiral.
+          {!__UNICO__ && 'Se abre en su propia ventana y se actualiza solo. '}Para tenerlo en la pantalla de inicio del móvil hace falta la versión nativa de la app.
         </p>
       </div>
     </div>

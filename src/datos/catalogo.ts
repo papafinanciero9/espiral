@@ -47,6 +47,8 @@ export const CATALOGO: readonly Servicio[] = [
   s('perplexity', 'Perplexity', '#1F8A9B', '#FFFFFF', 0.66, 'ia', 'perplexity pro'),
   s('duolingo', 'Duolingo', '#58CC02', '#58CC02', 1.02, 'otros', 'duolingo plus', 'super duolingo'),
   s('strava', 'Strava', '#FC4C02', '#FC4C02', 0.6, 'otros'),
+  s('x', 'X Premium', '#57534E', '#000000', 0.56, 'otros', 'x', 'twitter', 'twitter premium'),
+  s('revolut', 'Revolut', '#3B5BDB', '#191C1F', 0.58, 'otros', 'revolut premium', 'revolut metal', 'revolut ultra', 'revolut plus'),
   s('linkedin', 'LinkedIn Premium', '#0A66C2', '#0A66C2', 1.02, 'trabajo', 'linkedin'),
 ];
 

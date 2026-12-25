@@ -41,7 +41,7 @@ export function PanelAjustes({ alCerrar, alVolver }: PropsPanel) {
   };
   const nombreArchivo = () => {
     const h = datos.leer().hoy;
-    return `espiral-${h.a}-${String(h.m).padStart(2, '0')}-${String(h.d).padStart(2, '0')}.json`;
+    return `suscripciones-${h.a}-${String(h.m).padStart(2, '0')}-${String(h.d).padStart(2, '0')}.json`;
   };
   const exportar = async () => {
     const f = new File([crearCopia(subs)], nombreArchivo(), { type: 'application/json' });
@@ -70,7 +70,7 @@ export function PanelAjustes({ alCerrar, alVolver }: PropsPanel) {
   const importar = async (f: File) => {
     setError('');
     try {
-      if (f.size > 5_000_000) throw new ErrorCopia('El archivo es demasiado grande para ser una copia de Espiral.');
+      if (f.size > 5_000_000) throw new ErrorCopia('El archivo es demasiado grande para ser una copia de Suscripciones.');
       const nuevas = leerCopia(await f.text());
       const n = nuevas.length === 1 ? '1 suscripción' : `${nuevas.length} suscripciones`;
       const poner = (l: Suscripcion[]) => sustituir(() => cambiarSuscripciones(() => l, { demo: false, iniciado: true }), `${n} importadas`.replace('1 suscripción importadas', '1 suscripción importada'));
@@ -108,7 +108,7 @@ export function PanelAjustes({ alCerrar, alVolver }: PropsPanel) {
       {!instalada() && (evento || esIOS()) && (
         <Seccion titulo="Aplicación">
           {evento ? (
-            <Fila icono={<Smartphone size={18} />} titulo="Instalar Espiral" detalle="Se abre como una app y funciona sin conexión" onClick={() => void evento.prompt()} />
+            <Fila icono={<Smartphone size={18} />} titulo="Instalar Suscripciones" detalle="Se abre como una app y funciona sin conexión" onClick={() => void evento.prompt()} />
           ) : (
             <p className="text-[0.9375rem]">Para instalarla en tu iPhone, pulsa <b>Compartir</b> en Safari y elige <b>Añadir a pantalla de inicio</b>.</p>
           )}
@@ -119,7 +119,7 @@ export function PanelAjustes({ alCerrar, alVolver }: PropsPanel) {
         {/* La versión de un solo archivo suele abrirse en marcos que bloquean las descargas. */}
         {!__UNICO__ && <Fila icono={<Download size={18} />} titulo="Exportar" detalle="Guarda un archivo con tus suscripciones" disabled={!subs.length} onClick={() => void exportar()} />}
         <Fila icono={<Copy size={18} />} titulo="Copiar como texto" disabled={!subs.length} onClick={() => void copiar()} />
-        <Fila icono={<Upload size={18} />} titulo="Importar" detalle="Desde un archivo exportado con Espiral" onClick={() => archivo.current?.click()} />
+        <Fila icono={<Upload size={18} />} titulo="Importar" detalle="Desde un archivo exportado con esta app" onClick={() => archivo.current?.click()} />
         <input ref={archivo} type="file" accept="application/json,.json" hidden aria-label="Archivo de copia de seguridad" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void importar(f); }} />
         {error && <p role="alert" className="mt-2 rounded-2xl bg-relleno px-4 py-3 text-[0.9375rem] font-medium text-acento-tinta">{error}</p>}
       </Seccion>
@@ -139,10 +139,10 @@ export function PanelAjustes({ alCerrar, alVolver }: PropsPanel) {
 
       <Seccion titulo="Privacidad">
         <p className="text-[0.9375rem] text-tinta-2">
-          Tus datos se guardan solo en este dispositivo. Sin cuenta, sin banco y sin rastreadores. Los cargos son previsiones según la fecha de renovación: Espiral no sabe si se han cobrado.
+          Tus datos se guardan solo en este dispositivo. Sin cuenta, sin banco y sin rastreadores. Los cargos son previsiones según la fecha de renovación: la app no sabe si se han cobrado.
         </p>
         {!guardando && <p role="alert" className="mt-2 font-medium text-acento-tinta">Este navegador no permite guardar datos ahora mismo. Exporta una copia antes de cerrar.</p>}
-        <p className="mt-3 text-sm text-tinta-2">Los logotipos pertenecen a sus respectivas marcas. Espiral no está afiliada a ninguna de ellas. Parte de los iconos proceden de selfh.st/icons (CC BY 4.0).</p>
+        <p className="mt-3 text-sm text-tinta-2">Los logotipos pertenecen a sus respectivas marcas. Esta app no está afiliada a ninguna de ellas. Parte de los iconos proceden de selfh.st/icons (CC BY 4.0).</p>
       </Seccion>
     </PanelInferior>
   );

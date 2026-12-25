@@ -21,7 +21,7 @@ function PaginaWidget() {
   const tamano = pedido && Object.hasOwn(TAMANOS, pedido) ? (pedido as TamanoWidget) : ajustes.widget.tamano;
   return (
     <main className="grid min-h-dvh place-items-center p-5">
-      <a href="./" aria-label="Abrir Espiral" className="pulsa block w-full rounded-[24px]" style={{ maxWidth: TAMANOS[tamano].ancho }}>
+      <a href="./" aria-label="Abrir Suscripciones" className="pulsa block w-full rounded-[24px]" style={{ maxWidth: TAMANOS[tamano].ancho }}>
         <Widget tamano={tamano} diseno={ajustes.widget.diseno} modo={modo} subs={suscripciones} hoy={hoy} />
       </a>
     </main>
