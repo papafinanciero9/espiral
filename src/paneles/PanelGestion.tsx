@@ -2,12 +2,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play, Plus } from 'lucide-react';
 import { useMemo } from 'react';
 import { Boton } from '../componentes/basicos';
+import { ImporteYCuenta } from '../componentes/Cuenta';
 import { useEntrada } from '../componentes/ganchos';
 import { Logo } from '../componentes/Logo';
 import { PanelInferior } from '../componentes/PanelInferior';
 import { diaMesCorto, MESES } from '../dominio/fechas';
 import { proximoDe } from '../dominio/cargos';
-import { euros } from '../dominio/dinero';
 import type { Suscripcion } from '../dominio/tipos';
 import { alternarPausa } from '../estado/acciones';
 import { datos } from '../estado/datos';
@@ -41,7 +41,7 @@ export function PanelGestion(p: PropsPanel) {
                       <span className="block truncate font-semibold tracking-[-0.012em]">{s.nombre}</span>
                       <span className="block truncate text-sm text-tinta-2">{cuando(s)}</span>
                     </span>
-                    <span className="cifras shrink-0 text-right font-semibold">{euros(s.centimos)}</span>
+                    <ImporteYCuenta sub={s} />
                   </button>
                   <button type="button" aria-label={s.pausada ? `Reactivar ${s.nombre}` : `Pausar ${s.nombre}`} className="pulsa -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-tinta-2 hover:bg-relleno" onClick={() => alternarPausa(s)}>
                     {s.pausada ? <Play size={18} /> : <Pause size={18} />}

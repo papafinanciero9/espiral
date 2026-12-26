@@ -10,6 +10,9 @@ export type Periodo = 'mensual' | 'anual';
 
 export type Categoria = 'video' | 'musica' | 'juegos' | 'ia' | 'trabajo' | 'nube' | 'otros';
 
+/** En qué cuenta bancaria se cobra. Solo informativo. */
+export type Cuenta = 'personal' | 'comun';
+
 /** `marca:<id>`, `simbolo:<id>` o `inicial`. */
 export type Icono = `marca:${string}` | `simbolo:${string}` | 'inicial';
 
@@ -25,6 +28,7 @@ export interface Suscripcion {
   mes: number | null;
   /** Solo en las anuales: antes de este año no se cobra (p. ej., varios años ya pagados). */
   primerAnio?: number;
+  cuenta?: Cuenta;
   icono: Icono;
   color: string;
   categoria: Categoria;

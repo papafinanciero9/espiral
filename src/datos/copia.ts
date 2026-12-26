@@ -31,6 +31,7 @@ export function sanear(x: unknown): Suscripcion | null {
     periodo: o.periodo,
     mes: o.periodo === 'anual' ? (o.mes as number) : null,
     ...(o.periodo === 'anual' && entero(o.primerAnio, ANIO_MIN, ANIO_MAX) && { primerAnio: o.primerAnio }),
+    ...((o.cuenta === 'personal' || o.cuenta === 'comun') && { cuenta: o.cuenta }),
     icono: iconoValido ? (ic as Icono) : 'inicial',
     color: typeof o.color === 'string' && /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#5B5650',
     categoria: typeof o.categoria === 'string' && Object.hasOwn(CATEGORIAS, o.categoria) ? (o.categoria as Categoria) : 'otros',

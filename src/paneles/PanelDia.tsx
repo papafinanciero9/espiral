@@ -1,6 +1,7 @@
 import { Pencil, Plus } from 'lucide-react';
 import { useMemo } from 'react';
 import { Boton } from '../componentes/basicos';
+import { ImporteYCuenta } from '../componentes/Cuenta';
 import { Logo } from '../componentes/Logo';
 import { PanelInferior } from '../componentes/PanelInferior';
 import { cargosDelMes, totalDe } from '../dominio/cargos';
@@ -35,7 +36,7 @@ export function PanelDia({ fecha, ...p }: PropsPanel & { fecha: Fecha }) {
                       <span className="block truncate font-semibold">{sub.nombre}</span>
                       <span className="block text-sm text-tinta-2">{sub.periodo === 'anual' ? 'Pago anual' : 'Pago mensual'}</span>
                     </span>
-                    <span className="cifras font-semibold">{euros(sub.centimos)}</span>
+                    <ImporteYCuenta sub={sub} />
                     <Pencil size={16} className="text-tinta-2" />
                   </span>
                 </button>

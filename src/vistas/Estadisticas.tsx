@@ -3,10 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Segmentos, Titulo } from '../componentes/basicos';
 import { Cifra } from '../componentes/Cifra';
+import { RepartoCuentas } from '../componentes/Cuenta';
 import { useEntrada } from '../componentes/ganchos';
 import { Logo } from '../componentes/Logo';
 import { CATEGORIAS } from '../datos/catalogo';
-import { estadisticas, type Estadisticas as TEstadisticas } from '../dominio/cargos';
+import { costeAnual, estadisticas, porCuenta, type Estadisticas as TEstadisticas } from '../dominio/cargos';
 import { euros, eurosRedondos } from '../dominio/dinero';
 import { deIndice, mayuscula, nombreMes } from '../dominio/fechas';
 import type { Categoria } from '../dominio/tipos';
@@ -121,6 +122,7 @@ function Reparto({ e }: { e: TEstadisticas }) {
           </li>
         ))}
       </ul>
+      <RepartoCuentas partes={porCuenta(e.activas.map((sub) => ({ sub, centimos: costeAnual(sub) })))} />
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Pause, Play, Trash2 } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
 import { Boton, Segmentos } from '../componentes/basicos';
+import { CUENTAS } from '../componentes/Cuenta';
 import { Logo } from '../componentes/Logo';
 import { PanelInferior } from '../componentes/PanelInferior';
 import { CATALOGO, CATEGORIAS, COLORES, reconocer, servicio as buscar } from '../datos/catalogo';
@@ -9,7 +10,7 @@ import { SIMBOLOS } from '../datos/simbolos';
 import { proximoDe } from '../dominio/cargos';
 import { aTexto, IMPORTE_MAX, leerImporte } from '../dominio/dinero';
 import { fechaLarga, MESES, relativo } from '../dominio/fechas';
-import type { Categoria, Icono, Suscripcion } from '../dominio/tipos';
+import type { Categoria, Cuenta, Icono, Suscripcion } from '../dominio/tipos';
 import { alternarPausa, eliminarConDeshacer } from '../estado/acciones';
 import { datos, guardarSuscripcion } from '../estado/datos';
 import { avisar, cerrar, volver, type Panel } from '../estado/ui';
@@ -35,6 +36,7 @@ export function PanelFormulario({ sub, servicio: idServicio, nombre: nombreInici
   const [dia, setDia] = useState(sub?.dia ?? diaInicial ?? hoy.d);
   const [mes, setMes] = useState(sub?.mes ?? mesInicial ?? hoy.m);
   const [primerAnio, setPrimerAnio] = useState(sub?.primerAnio);
+  const [cuenta, setCuenta] = useState<Cuenta | ''>(sub?.cuenta ?? '');
   const [icono, setIcono] = useState<Icono>(sub?.icono ?? (elegido ? `marca:${elegido.id}` : 'inicial'));
   const [color, setColor] = useState(sub?.color ?? elegido?.color ?? COLORES[(nombreInicial ?? '').length % COLORES.length]!);
   const [categoria, setCategoria] = useState<Categoria>(sub?.categoria ?? elegido?.categoria ?? 'otros');
@@ -48,7 +50,7 @@ export function PanelFormulario({ sub, servicio: idServicio, nombre: nombreInici
   const centimos = leerImporte(importe);
   const base: Suscripcion = {
     id: sub?.id ?? '', nombre: nombre.trim(), centimos: centimos ?? 0, dia, periodo, mes: periodo === 'anual' ? mes : null,
-    icono, color, categoria, pausada: sub?.pausada ?? false, creada: sub?.creada ?? 0,
+    icono, color, categoria, pausada: sub?.pausada ?? false, creada: sub?.creada ?? 0, ...(cuenta && { cuenta }),
   };
   /** Año en que tocaría sin saltarse ninguno: se ofrece ese y el siguiente. */
   const anioNatural = proximoDe(base, hoy).a;
@@ -157,6 +159,10 @@ export function PanelFormulario({ sub, servicio: idServicio, nombre: nombreInici
             <Segmentos etiqueta="Año del próximo cobro" valor={String(proximo.a)} alCambiar={(a) => setPrimerAnio(Number(a))} opciones={anios.map((a) => ({ valor: String(a), texto: String(a) }))} />
           </Grupo>
         )}
+
+        <Grupo titulo="Se cobra en la cuenta">
+          <Segmentos etiqueta="Cuenta en la que se cobra" valor={cuenta} alCambiar={setCuenta} opciones={[{ valor: 'personal', texto: CUENTAS.personal }, { valor: 'comun', texto: CUENTAS.comun }, { valor: '', texto: 'Sin indicar' }]} />
+        </Grupo>
 
         <button type="button" aria-expanded={personalizar} className="mt-4 flex min-h-12 w-full items-center justify-between border-t border-linea pt-2 text-[0.9375rem] font-semibold" onClick={() => setPersonalizar(!personalizar)}>
           Icono, color y categoría

@@ -2,9 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Plus } from 'lucide-react';
 import { useMemo } from 'react';
 import { Titulo } from '../componentes/basicos';
+import { ImporteYCuenta, RepartoCuentas } from '../componentes/Cuenta';
 import { useEntrada } from '../componentes/ganchos';
 import { Logo } from '../componentes/Logo';
-import { proximosCargos, resumenMes } from '../dominio/cargos';
+import { porCuenta, proximosCargos, resumenMes } from '../dominio/cargos';
 import { euros } from '../dominio/dinero';
 import { deIndice, diasDelMes, diasEntre, diaYMes, mayuscula, nombreMes, relativo } from '../dominio/fechas';
 import type { Cargo, Fecha } from '../dominio/tipos';
@@ -24,7 +25,7 @@ export function FilaCargo({ cargo, hoy, alPulsar }: { cargo: Cargo; hoy: Fecha; 
             <span className={n === 0 ? 'font-semibold text-acento-tinta' : n === 1 ? 'font-semibold text-tinta' : ''}>{relativo(hoy, fecha)}</span> · {diaYMes(fecha)}
           </span>
         </span>
-        <span className="cifras shrink-0 font-semibold">{euros(sub.centimos)}</span>
+        <ImporteYCuenta sub={sub} />
       </span>
     </button>
   );
@@ -75,6 +76,7 @@ export function ListaCargos() {
   return (
     <section>
       <Titulo extra={r.tiempo === 'actual' ? undefined : mayuscula(nombreMes(mes))}>{r.tiempo === 'pasado' ? 'Cargos del mes' : 'Próximos cargos'}</Titulo>
+      <RepartoCuentas partes={porCuenta(lista.map(({ sub }) => ({ sub, centimos: sub.centimos })))} />
       {lista.length === 0 ? (
         <TodoAlDia
           key={mes}

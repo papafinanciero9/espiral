@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { cargosDelMes, diaDeCobro, estadisticas, proximoDe, proximosCargos, resumenMes } from '../src/dominio/cargos';
+import { cargosDelMes, diaDeCobro, estadisticas, porCuenta, proximoDe, proximosCargos, resumenMes } from '../src/dominio/cargos';
 import { aTexto, euros, leerImporte, partes } from '../src/dominio/dinero';
 import { diasDelMes, diaSemana, diasEntre, indiceMes, relativo, sumarDias } from '../src/dominio/fechas';
 import { crearInstantanea } from '../src/dominio/instantanea';
@@ -87,6 +87,11 @@ describe('cargos', () => {
     expect(proximoDe(s, { a: 2028, m: 1, d: 2 })).toEqual({ a: 2029, m: 1, d: 1 });
     expect(estadisticas([s], hoy).prevision.reduce((t, p) => t + p.total, 0)).toBe(0);
     expect(leerCopia(crearCopia([s]))).toEqual([s]);
+  });
+  it('reparte por cuenta y la conserva en la copia', () => {
+    const subs = [sub({ cuenta: 'comun', centimos: 300 }), sub({ cuenta: 'personal', centimos: 200 }), sub({ cuenta: 'comun', centimos: 50 }), sub({ centimos: 1 })];
+    expect(porCuenta(subs.map((x) => ({ sub: x, centimos: x.centimos })))).toEqual([{ cuenta: 'personal', centimos: 200 }, { cuenta: 'comun', centimos: 350 }, { cuenta: undefined, centimos: 1 }]);
+    expect(leerCopia(crearCopia(subs))).toEqual(subs);
   });
   it('próximos cargos cruzando el año, incluida una anual ya cobrada este mes', () => {
     const hoy = { a: 2026, m: 12, d: 30 };

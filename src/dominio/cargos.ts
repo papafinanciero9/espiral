@@ -1,6 +1,6 @@
 import { deIndice, diasDelMes, diasEntre, indiceMes } from './fechas';
 import { sumar } from './dinero';
-import type { Cargo, Categoria, Fecha, Suscripcion } from './tipos';
+import type { Cargo, Categoria, Cuenta, Fecha, Suscripcion } from './tipos';
 
 /** Día real de cobro: si el mes es más corto, el último disponible. */
 export const diaDeCobro = (dia: number, a: number, m: number) => Math.min(dia, diasDelMes(a, m));
@@ -63,6 +63,13 @@ export function proximoDe(sub: Suscripcion, hoy: Fecha): Fecha {
 }
 
 export const costeAnual = (s: Suscripcion) => (s.periodo === 'anual' ? s.centimos : s.centimos * 12);
+
+/** Reparto por cuenta, solo con las que tienen algo; las que no la indican van al final. */
+export function porCuenta(partes: readonly { sub: Suscripcion; centimos: number }[]): { cuenta: Cuenta | undefined; centimos: number }[] {
+  return (['personal', 'comun', undefined] as const)
+    .map((cuenta) => ({ cuenta, centimos: sumar(partes.filter((p) => p.sub.cuenta === cuenta).map((p) => p.centimos)) }))
+    .filter((x) => x.centimos > 0);
+}
 
 export interface Estadisticas {
   activas: Suscripcion[];
