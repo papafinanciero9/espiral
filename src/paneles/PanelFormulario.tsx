@@ -34,6 +34,7 @@ export function PanelFormulario({ sub, servicio: idServicio, nombre: nombreInici
   const [periodo, setPeriodo] = useState(sub?.periodo ?? 'mensual');
   const [dia, setDia] = useState(sub?.dia ?? diaInicial ?? hoy.d);
   const [mes, setMes] = useState(sub?.mes ?? mesInicial ?? hoy.m);
+  const [primerAnio, setPrimerAnio] = useState(sub?.primerAnio);
   const [icono, setIcono] = useState<Icono>(sub?.icono ?? (elegido ? `marca:${elegido.id}` : 'inicial'));
   const [color, setColor] = useState(sub?.color ?? elegido?.color ?? COLORES[(nombreInicial ?? '').length % COLORES.length]!);
   const [categoria, setCategoria] = useState<Categoria>(sub?.categoria ?? elegido?.categoria ?? 'otros');
@@ -45,11 +46,16 @@ export function PanelFormulario({ sub, servicio: idServicio, nombre: nombreInici
   const refImporte = useRef<HTMLInputElement>(null);
 
   const centimos = leerImporte(importe);
-  const borrador: Suscripcion = {
+  const base: Suscripcion = {
     id: sub?.id ?? '', nombre: nombre.trim(), centimos: centimos ?? 0, dia, periodo, mes: periodo === 'anual' ? mes : null,
     icono, color, categoria, pausada: sub?.pausada ?? false, creada: sub?.creada ?? 0,
   };
+  /** Año en que tocaría sin saltarse ninguno: se ofrece ese y el siguiente. */
+  const anioNatural = proximoDe(base, hoy).a;
+  const salta = periodo === 'anual' && primerAnio !== undefined && primerAnio > anioNatural;
+  const borrador: Suscripcion = salta ? { ...base, primerAnio } : base;
   const proximo = proximoDe(borrador, hoy);
+  const anios = [...new Set([anioNatural, anioNatural + 1, ...(salta ? [primerAnio] : [])])];
 
   const escribirNombre = (t: string) => {
     setNombre(t);
@@ -145,6 +151,12 @@ export function PanelFormulario({ sub, servicio: idServicio, nombre: nombreInici
             {dia > 28 && (periodo === 'mensual' || mes === 2) && ` Si el mes no tiene día ${dia}, contará el último.`}
           </p>
         </Grupo>
+
+        {periodo === 'anual' && (
+          <Grupo titulo="Próximo cobro">
+            <Segmentos etiqueta="Año del próximo cobro" valor={String(proximo.a)} alCambiar={(a) => setPrimerAnio(Number(a))} opciones={anios.map((a) => ({ valor: String(a), texto: String(a) }))} />
+          </Grupo>
+        )}
 
         <button type="button" aria-expanded={personalizar} className="mt-4 flex min-h-12 w-full items-center justify-between border-t border-linea pt-2 text-[0.9375rem] font-semibold" onClick={() => setPersonalizar(!personalizar)}>
           Icono, color y categoría

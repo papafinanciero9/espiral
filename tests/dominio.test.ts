@@ -78,6 +78,16 @@ describe('cargos', () => {
     expect(resumenMes(subs, indiceMes(2027, 1), hoy)).toMatchObject({ tiempo: 'futuro', pendiente: 2400 });
     expect(resumenMes(subs, indiceMes(2026, 11), hoy)).toMatchObject({ tiempo: 'pasado', pendiente: 0, total: 2400 });
   });
+  it('una anual ya pagada no se cobra hasta su primer año', () => {
+    const hoy = { a: 2026, m: 12, d: 26 };
+    const s = sub({ periodo: 'anual', mes: 1, dia: 1, primerAnio: 2028 });
+    expect(cargosDelMes([s], indiceMes(2027, 1))).toHaveLength(0);
+    expect([2028, 2029].map((a) => cargosDelMes([s], indiceMes(a, 1)).length)).toEqual([1, 1]);
+    expect(proximoDe(s, hoy)).toEqual({ a: 2028, m: 1, d: 1 });
+    expect(proximoDe(s, { a: 2028, m: 1, d: 2 })).toEqual({ a: 2029, m: 1, d: 1 });
+    expect(estadisticas([s], hoy).prevision.reduce((t, p) => t + p.total, 0)).toBe(0);
+    expect(leerCopia(crearCopia([s]))).toEqual([s]);
+  });
   it('próximos cargos cruzando el año, incluida una anual ya cobrada este mes', () => {
     const hoy = { a: 2026, m: 12, d: 30 };
     expect(proximosCargos([sub({ dia: 2 }), sub({ dia: 30 })], hoy, 3).map((c) => [c.fecha.a, c.fecha.d])).toEqual([[2026, 30], [2027, 2], [2027, 30]]);

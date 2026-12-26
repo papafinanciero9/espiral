@@ -23,6 +23,8 @@ export interface Suscripcion {
   periodo: Periodo;
   /** Solo en las anuales (1–12). */
   mes: number | null;
+  /** Solo en las anuales: antes de este año no se cobra (p. ej., varios años ya pagados). */
+  primerAnio?: number;
   icono: Icono;
   color: string;
   categoria: Categoria;

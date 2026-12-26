@@ -8,7 +8,7 @@ export const diaDeCobro = (dia: number, a: number, m: number) => Math.min(dia, d
 export function cargosDelMes(subs: readonly Suscripcion[], indice: number): Cargo[] {
   const { a, m } = deIndice(indice);
   return subs
-    .filter((s) => !s.pausada && (s.periodo === 'mensual' || s.mes === m))
+    .filter((s) => !s.pausada && (s.periodo === 'mensual' || (s.mes === m && a >= (s.primerAnio ?? 0))))
     .map((sub) => ({ sub, fecha: { a, m, d: diaDeCobro(sub.dia, a, m) } }))
     .sort(
       (x, y) =>
@@ -50,7 +50,9 @@ export function resumenMes(subs: readonly Suscripcion[], indice: number, hoy: Fe
 export function proximosCargos(subs: readonly Suscripcion[], hoy: Fecha, n: number): Cargo[] {
   const salida: Cargo[] = [];
   const base = indiceMes(hoy.a, hoy.m);
-  for (let i = 0; i <= 12 && salida.length < n; i++) {
+  const ultimo = Math.max(hoy.a, ...subs.filter((s) => !s.pausada).map((s) => s.primerAnio ?? 0));
+  const tope = 12 + (ultimo - hoy.a) * 12;
+  for (let i = 0; i <= tope && salida.length < n; i++) {
     salida.push(...cargosDelMes(subs, base + i).filter((c) => diasEntre(hoy, c.fecha) >= 0));
   }
   return salida.slice(0, n);

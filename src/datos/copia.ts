@@ -1,4 +1,5 @@
 import { IMPORTE_MAX } from '../dominio/dinero';
+import { ANIO_MAX, ANIO_MIN } from '../dominio/fechas';
 import type { Categoria, Icono, Suscripcion } from '../dominio/tipos';
 import { CATEGORIAS } from './catalogo';
 import { esSimbolo } from './simbolos';
@@ -29,6 +30,7 @@ export function sanear(x: unknown): Suscripcion | null {
     dia: o.dia,
     periodo: o.periodo,
     mes: o.periodo === 'anual' ? (o.mes as number) : null,
+    ...(o.periodo === 'anual' && entero(o.primerAnio, ANIO_MIN, ANIO_MAX) && { primerAnio: o.primerAnio }),
     icono: iconoValido ? (ic as Icono) : 'inicial',
     color: typeof o.color === 'string' && /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#5B5650',
     categoria: typeof o.categoria === 'string' && Object.hasOwn(CATEGORIAS, o.categoria) ? (o.categoria as Categoria) : 'otros',
