@@ -53,6 +53,12 @@ export const CATALOGO: readonly Servicio[] = [
   s('repsol', 'Repsol', '#FF8A00', '#FFFFFF', 0.82, 'otros', 'repsol klin', 'waylet', 'klin'),
   s('costco', 'Costco', '#E31837', '#FFFFFF', 0.7, 'otros'),
   s('imou', 'Imou', '#E89313', '#FFFFFF', 0.86, 'otros', 'imou seguridad', 'imou life'),
+  s('wikiloc', 'Wikiloc', '#4C8C2B', '#FFFFFF', 1.02, 'otros', 'wikiloc premium'),
+  s('rungap', 'RunGap', '#BC2824', '#BC2824', 1.02, 'otros'),
+  s('aecc', 'Contra el Cáncer', '#2DC84D', '#FFFFFF', 0.78, 'otros', 'aecc', 'asociacion española contra el cancer'),
+  s('duplecast', 'Duplecast', '#4B4A8F', '#FFFFFF', 0.94, 'video', 'duplecast iptv'),
+  s('tresymas', '3 y más', '#5FB346', '#FFFFFF', 0.8, 'otros', '3ymas', 'familias numerosas', 'familias numerosas de aragon'),
+  s('papafinanciero', 'Papá Financiero', '#1F4E79', '#FDFDFD', 1.02, 'trabajo'),
   s('linkedin', 'LinkedIn Premium', '#0A66C2', '#0A66C2', 1.02, 'trabajo', 'linkedin'),
 ];
 
